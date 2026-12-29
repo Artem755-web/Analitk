@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Analitik — Financial Intelligence</title>
+    <meta name="theme-color" content="#071b2c">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="alternate icon" type="image/png" href="/icons/favicon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="application-name" content="Analitik">
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body><div class="ambient"></div>
+<aside class="sidebar">
+    <div class="logo">A</div>
+    <nav class="nav">
+        <button class="active" title="Overview" data-page="Overview">⌂</button>
+        <button title="Transactions" data-page="Transactions">⇄</button>
+        <button title="Reports" data-page="Reports">▥</button>
+        <button title="AI Assistant" data-page="AI Assistant">✧</button>
+        <button title="AI Agent" data-page="AI Agent">◈</button>
+        <button title="Data sources" data-page="Data sources">⌘</button>
+        <button title="Companies" data-page="Companies">▦</button>
+    </nav>
+    <div class="bottom-nav"><button title="Settings" data-page="Settings">⚙</button><button title="Help" data-action="help">?</button></div>
+</aside>
+<div class="app"><main>
+    <header class="topbar">
+        <div class="brandline"><div class="wordmark">analitik<span>.</span></div><div class="tagline">Financial intelligence</div></div>
+        <label class="search"><span>⌕</span><input id="search" placeholder="Search transactions, reports, insights..."><span class="search-shortcut">⌘ K</span></label>
+        <div class="topright"><select class="pill" id="companySelect" aria-label="Select company"><option value="">Loading companies...</option></select><button class="roundbtn" data-action="logout" title="Sign out">↪</button><div class="avatar" id="userAvatar" title="Account">U</div></div>
+    </header>
+    <section class="hero"><div><div class="eyebrow">✦ YOUR BUSINESS AT A GLANCE · <span id="currentPeriod"></span></div><h1>Good afternoon, <span id="userGreeting">there</span><span class="greeting-dot">.</span></h1><p>Clarity behind every number. Here's your financial snapshot.</p></div><div class="hero-actions"><button class="btn" id="periodLabel">◷ &nbsp; Current month</button><button class="btn primary" data-action="add-transaction">＋ &nbsp; Add transaction</button></div></section>
+    <section class="stats">
+        <article class="glass stat stat--revenue"><div class="stat-head"><span>Total revenue</span><span class="stat-icon">↗</span></div><strong id="totalRevenue">—</strong><div class="stat-foot"><span class="up" id="revenueChange">—</span> &nbsp; compared to last month</div></article>
+        <article class="glass stat stat--expenses"><div class="stat-head"><span>Total expenses</span><span class="stat-icon">↘</span></div><strong id="totalExpenses">—</strong><div class="stat-foot"><span class="down" id="expensesChange">—</span> &nbsp; compared to last month</div></article>
+        <article class="glass stat stat--profit"><div class="stat-head"><span>Net profit</span><span class="stat-icon">✧</span></div><strong id="netProfit">—</strong><div class="stat-foot"><span class="up" id="profitChange">—</span> &nbsp; compared to last month</div></article>
+        <article class="glass stat stat--margin"><div class="stat-head"><span>Profit margin</span><span class="stat-icon">◉</span></div><strong id="profitMargin">—</strong><div class="stat-foot"><span class="up" id="marginChange">Live</span> &nbsp; current margin</div></article>
+    </section>
+    <section class="main-grid">
+        <article class="glass panel"><div class="panel-head"><div><div class="panel-title">Cash flow analytics</div><div class="panel-sub">Revenue vs expenses · performance through the year</div></div><select class="select" id="period"><option>Last 12 months</option><option>Last 6 months</option><option>This year</option></select></div>
+            <div class="chartarea"><svg viewBox="0 0 660 210" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8deaff" stop-opacity=".34"/><stop offset="1" stop-color="#8deaff" stop-opacity="0"/></linearGradient></defs><g class="gridline"><path d="M38 22H650M38 62H650M38 102H650M38 142H650M38 182H650"/></g><g class="axis"><text x="0" y="25">$30k</text><text x="0" y="65">$20k</text><text x="0" y="105">$10k</text><text x="13" y="185">$0</text><text x="38" y="204">JAN</text><text x="91" y="204">FEB</text><text x="144" y="204">MAR</text><text x="197" y="204">APR</text><text x="250" y="204">MAY</text><text x="303" y="204">JUN</text><text x="356" y="204">JUL</text><text x="409" y="204">AUG</text><text x="462" y="204">SEP</text><text x="515" y="204">OCT</text><text x="568" y="204">NOV</text><text x="621" y="204">DEC</text></g><path id="revenueArea" class="area" d="M38 127 C60 117 70 91 91 101 S124 119 144 91 S176 71 197 83 S229 99 250 69 S282 48 303 64 S335 80 356 55 S388 35 409 50 S441 70 462 43 S494 32 515 48 S547 58 568 31 S600 26 633 19 L633 182H38Z"/><path id="revenueLine" class="rev" d="M38 127 C60 117 70 91 91 101 S124 119 144 91 S176 71 197 83 S229 99 250 69 S282 48 303 64 S335 80 356 55 S388 35 409 50 S441 70 462 43 S494 32 515 48 S547 58 568 31 S600 26 633 19"/><path id="expenseLine" class="exp" d="M38 153 C60 146 70 135 91 141 S124 150 144 134 S176 122 197 130 S229 139 250 121 S282 108 303 119 S335 128 356 112 S388 100 409 111 S441 122 462 105 S494 99 515 109 S547 118 568 96 S600 92 633 84"/></svg></div><div class="legend"><span><i></i>Revenue</span><span><i class="violet"></i>Expenses</span></div>
+        </article>
+        <article class="glass ai-panel"><div class="ai-head"><div class="ai-spark">✧</div><strong>AI financial intelligence</strong><span class="live">● LIVE</span></div><p class="ai-copy" id="aiInsight">Your live financial data will appear here. Connect your AI analyst to generate a detailed interpretation.</p><div class="insight" id="aiOpportunity"><b>✦ Financial overview</b><br>Dashboard figures are loaded from your Analitik database.</div><div class="ai-bottom"><button class="ask" data-page="AI Assistant">AI Assistant ↗</button><button data-page="AI Agent">AI Agent ↗</button></div></article>
+    </section>
+    <section class="bottom-grid">
+        <article class="glass panel"><div class="panel-head"><div><div class="panel-title">Recent transactions</div><div class="panel-sub">A live look at your latest business activity</div></div><button class="select" data-page="Transactions">View all ↗</button></div><div class="table-wrap"><table class="table"><thead><tr><th>TRANSACTION</th><th>DATE</th><th>STATUS</th><th class="text-right">AMOUNT</th></tr></thead><tbody id="recentTransactions"><tr><td colspan="4">Loading transactions...</td></tr></tbody></table></div></article>
+        <article class="glass panel"><div class="panel-head"><div><div class="panel-title">Expense breakdown</div><div class="panel-sub">How your spending is distributed</div></div><span class="select">This month</span></div><div class="categories"><div class="donut"><div class="donut-center"><strong>$48.2k</strong><small>Total spend</small></div></div><div class="catlist" id="expenseBreakdown"><div class="cat"><span>Loading expense categories...</span></div></div></div></article>
+    </section>
+    <footer class="footer"><span>ANALITIK · FINANCIAL INTELLIGENCE PLATFORM</span><span>Clarity behind every number ✦</span></footer>
+</main></div><div id="loginOverlay" class="login-overlay is-hidden"><form id="loginForm" class="login-card"><div class="wordmark">analitik<span>.</span></div><h2>Welcome back</h2><p>Sign in to your financial workspace</p><label>Email<input id="loginEmail" type="email" autocomplete="username" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button><div id="loginError" class="login-error"></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="/js/dashboard.js"></script></body></html>

@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.java text diff=java
+*.yml text
+*.yaml text
+*.properties text
+*.xml text
+
+*.jar binary
+*.war binary
+*.class binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+mvnw linguist-generated
+mvnw.cmd linguist-generated
