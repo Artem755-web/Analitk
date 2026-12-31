@@ -46,8 +46,9 @@ spring:
   cache:
     type: redis
 
+
   kafka:
-    bootstrap-servers:  ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
 
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -64,6 +65,11 @@ spring:
         spring.json.value.default.type: com.example.Analitik.kafka.event.TransactionCreatedEvent
         spring.json.trusted.packages: com.example.Analitik.kafka.event
         spring.json.use.type.headers: false
+
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: SCRAM-SHA-256
+      sasl.jaas.config: 'org.apache.kafka.common.security.scram.ScramLoginModule required username="${KAFKA_USERNAME}" password="${KAFKA_PASSWORD}";'
 
 app:
   security:
